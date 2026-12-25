@@ -1,0 +1,140 @@
+<app-auth-heading
+  badge="انضم إلى خدماتي"
+  icon="fa-user"
+  heading="أنشئ حسابك"
+  description="اختر كيف تريد استخدام خدماتي، ثم أكمل بيانات حسابك." />
+
+<ol class="steps" aria-label="خطوات إنشاء الحساب">
+  @for (item of steps(); track item) {
+    <li [class.done]="$index <= flow.step()" [attr.aria-current]="$index === flow.step() ? 'step' : null">{{ $index + 1 }}. {{ item }}</li>
+  }
+</ol>
+
+<form class="stack control-lg" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="submit()">
+  @switch (flow.step()) {
+    @case (0) {
+      <fieldset class="stack-sm">
+        <legend class="fs-14 fw-bold mb-2">أرغب في التسجيل بصفتي</legend>
+        <label class="role" [class.selected]="flow.role() === 'customer'">
+          <span class="role-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+          <span class="flex-grow-1">
+            <span class="d-block fw-extra">عميل</span>
+            <span class="fs-14 text-secondary">أبحث عن محترف لإنجاز خدمة أو مشروع.</span>
+          </span>
+          <input type="radio" name="role" [checked]="flow.role() === 'customer'" (change)="flow.role.set('customer')">
+        </label>
+        <label class="role" [class.selected]="flow.role() === 'provider'">
+          <span class="role-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+          <span class="flex-grow-1">
+            <span class="d-block fw-extra">مقدم خدمة</span>
+            <span class="fs-14 text-secondary">أعرض خبرتي وأقدّم عروضًا على المشاريع.</span>
+          </span>
+          <input type="radio" name="role" [checked]="flow.role() === 'provider'" (change)="flow.role.set('provider')">
+        </label>
+        <p class="fs-14 text-secondary">هذه معاينة محلية. استخدم بيانات وكلمة مرور مخصصتين للتجربة.</p>
+      </fieldset>
+    }
+
+    @case (1) {
+      <div class="row row-cols-2 g-2">
+        <div class="col"><label class="field-label">الاسم الأول<input class="form-control" autocomplete="given-name" formControlName="first" required></label></div>
+        <div class="col"><label class="field-label">اسم العائلة<input class="form-control" autocomplete="family-name" formControlName="last" required></label></div>
+      </div>
+      <label class="field-label">البريد الإلكتروني<input class="form-control" type="email" autocomplete="email" formControlName="email" required></label>
+      <label class="field-label">رقم الهاتف<input class="form-control text-end" type="tel" dir="ltr" autocomplete="tel" placeholder="+966 5X XXX XXXX" formControlName="phone" required></label>
+      <app-password-input label="كلمة المرور" placeholder="ثمانية أحرف على الأقل" [minLength]="8" [control]="form.controls.password" />
+      <app-password-input label="تأكيد كلمة المرور" [control]="form.controls.confirm" />
+    }
+
+    @case (2) {
+      <label class="field-label">
+        الدولة
+        <select class="form-select" formControlName="country" required (change)="countryChanged()">
+          <option value="">اختر الدولة</option>
+          @for (country of countryNames; track country) {
+            <option [value]="country">{{ country }}</option>
+          }
+        </select>
+      </label>
+      @if (countries[form.controls.country.value]; as cities) {
+        <label class="field-label">
+          المدينة
+          <select class="form-select" formControlName="city" required>
+            <option value="">اختر المدينة</option>
+            @for (city of cities; track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </label>
+      }
+      @if (form.controls.country.value === otherCountry || form.controls.city.value === otherCity) {
+        <label class="field-label">
+          {{ form.controls.country.value === otherCountry ? 'الدولة والمدينة' : 'اسم المدينة' }}
+          <input class="form-control" formControlName="otherCity" required>
+        </label>
+      }
+      <label class="field-label">
+        {{ flow.role() === 'provider' ? 'الصورة الشخصية' : 'الصورة الشخصية (اختياري)' }}
+        <input class="form-control" type="file" accept="image/*" (change)="choosePhoto($event)">
+      </label>
+      @if (photo(); as file) {
+        <p class="fs-14 text-secondary break-anywhere">الصورة المختارة: {{ file.name }}</p>
+      }
+    }
+
+    @case (3) {
+      <label class="field-label">
+        القسم
+        <select class="form-select" formControlName="category" required (change)="categoryChanged()">
+          <option value="">اختر القسم</option>
+          @for (name of categoryNames; track name) {
+            <option [value]="name">{{ name }}</option>
+          }
+        </select>
+      </label>
+      @if (careers[form.controls.category.value]; as career) {
+        <label class="field-label">
+          المهنة والتخصص
+          <select class="form-select" formControlName="job" required>
+            <option value="">اختر المهنة والتخصص</option>
+            @for (job of career.jobs; track job) {
+              <option [value]="job">{{ job }}</option>
+            }
+          </select>
+        </label>
+      }
+      <label class="field-label">نبذة تعريفية<textarea class="form-control" placeholder="عرّف العملاء بخبرتك وأبرز أعمالك." formControlName="bio" required></textarea></label>
+      <label class="field-label">سنوات الخبرة<input class="form-control" type="number" min="0" max="80" formControlName="years" required></label>
+      <label class="field-label">المهارات<input class="form-control" placeholder="اكتب مهاراتك، وافصل بينها بفاصلة" formControlName="skills" required></label>
+      <label class="field-label">الخدمات التي تقدّمها<input class="form-control" placeholder="اذكر أبرز الخدمات التي يستطيع العميل طلبها" formControlName="service" required></label>
+      <label class="field-label">
+        طريقة تقديم الخدمة
+        <select class="form-select" formControlName="delivery" required>
+          <option value="">اختر طريقة تقديم الخدمة</option>
+          @for (option of deliveryOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+      @if (form.controls.job.value && careers[form.controls.category.value]; as career) {
+        <label class="field-label">{{ career.extra }}<input class="form-control" [placeholder]="career.hint" formControlName="extra"></label>
+      }
+      <label class="field-label">رابط معرض الأعمال (اختياري)<input class="form-control" type="url" placeholder="https://example.com/portfolio" formControlName="portfolio"></label>
+    }
+  }
+
+  @if (error()) {
+    <p class="notice notice-error" role="alert">{{ error() }}</p>
+  }
+  <button type="submit" class="btn btn-mint btn-wide">
+    {{ flow.step() === total() - 1 ? 'المتابعة للتحقق' : 'متابعة' }} <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+  </button>
+</form>
+
+<div class="mt-2">
+  @if (flow.step() === 0) {
+    <a class="btn-text" routerLink="/auth/login"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة إلى تسجيل الدخول</a>
+  } @else {
+    <button type="button" class="btn-text" (click)="goToStep(flow.step() - 1)"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> الخطوة السابقة</button>
+  }
+</div>

@@ -1,0 +1,28 @@
+<app-admin-title [heading]="title()" />
+<app-list-search [(value)]="search" />
+<app-data-table [caption]="title()" [headers]="['الاسم', 'الدور', 'الحالة', 'الإجراء']" [rowCount]="rows().length">
+  @for (person of rows(); track person.id) {
+    <tr>
+      <td>
+        <div class="d-flex align-items-center gap-2">
+          <app-avatar [name]="person.name" />
+          <span class="min-w-0">
+            <b>{{ person.name }}</b>
+            <small class="d-block fs-14 text-secondary" dir="ltr">{{ person.id }}</small>
+          </span>
+        </div>
+      </td>
+      <td>{{ roleLabels[person.role] }}</td>
+      <td><span class="tag">{{ person.paused ? 'موقوف' : 'نشط' }}</span></td>
+      <td>
+        @if (canEdit(person)) {
+          <button type="button" class="btn" [class]="person.paused ? 'btn-plain' : 'btn-remove'" (click)="togglePause(person)">
+            {{ person.paused ? 'تفعيل' : 'إيقاف' }}
+          </button>
+        } @else {
+          —
+        }
+      </td>
+    </tr>
+  }
+</app-data-table>

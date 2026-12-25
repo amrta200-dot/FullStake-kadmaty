@@ -1,0 +1,30 @@
+<section>
+  <span class="tag">دليل الخبرات</span>
+  <h1 class="page-title mt-2" tabindex="-1">تصفّح الخدمات</h1>
+
+  <form class="cluster my-4" (submit)="$event.preventDefault(); submit()">
+    <input class="form-control flex-grow-1" [formControl]="search" aria-label="ابحث باسم الخدمة أو مقدمها" placeholder="ابحث باسم الخدمة أو مقدمها">
+    <button type="submit" class="btn btn-mint"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> بحث</button>
+  </form>
+
+  <div class="cluster mb-4">
+    <a class="btn" [class]="!category() ? 'btn-mint' : 'btn-plain'" [routerLink]="link()" [queryParams]="query()">الكل</a>
+    @for (item of catalog.categories(); track item.id) {
+      <a class="btn" [class]="category() === item.id ? 'btn-mint' : 'btn-plain'" [routerLink]="link(item.id)" [queryParams]="query()">{{ item.name }}</a>
+    }
+  </div>
+
+  <p class="fs-14 text-secondary mb-3" role="status">{{ results().length | arNumber }} من مقدمي الخدمات</p>
+
+  @if (results().length) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      @for (provider of results(); track provider.id) {
+        <div class="col"><app-provider-card [provider]="provider" [index]="$index" /></div>
+      }
+    </div>
+  } @else {
+    <app-empty-state message="لم نجد نتائج مطابقة. جرّب كلمة بحث أو قسمًا آخر.">
+      <a class="btn btn-plain" routerLink="/services">مسح التصفية</a>
+    </app-empty-state>
+  }
+</section>

@@ -1,0 +1,7 @@
+<dialog #dialog aria-labelledby="confirm-title">
+  <h2 id="confirm-title" class="block-title">{{ question() }}</h2>
+  <div class="cluster mt-3">
+    <button type="button" class="btn btn-mint" (click)="confirm()">تأكيد</button>
+    <button type="button" class="btn btn-plain" (click)="close()">تراجع</button>
+  </div>
+</dialog>

@@ -1,0 +1,25 @@
+<app-page-title heading="ملفي الشخصي" intro="حدّث بياناتك وطريقة ظهورك على خدماتي." />
+<form class="panel stack-sm form-narrow" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="save()">
+  <label class="field-label">الاسم الظاهر<input class="form-control" formControlName="name" required></label>
+  <label class="field-label">المدينة والدولة<input class="form-control" formControlName="city"></label>
+  <label class="field-label">نبذة عنك<textarea class="form-control" rows="4" formControlName="bio"></textarea></label>
+  @if (provider) {
+    <label class="field-label">المهنة<input class="form-control" formControlName="title" required></label>
+    <label class="field-label">
+      القسم
+      <select class="form-select" formControlName="category" required>
+        @for (category of catalog.categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </label>
+    <label class="field-label">المهارات<input class="form-control" formControlName="skills"></label>
+    <label class="field-label">السعر الابتدائي (ر.س)<input class="form-control" type="number" min="0" formControlName="price"></label>
+  }
+  <div class="cluster">
+    <button type="submit" class="btn btn-mint">حفظ الملف</button>
+    @if (provider) {
+      <a class="btn btn-plain" [routerLink]="['/providers', provider.id]">الملف العام</a>
+    }
+  </div>
+</form>

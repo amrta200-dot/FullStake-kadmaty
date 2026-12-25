@@ -1,0 +1,23 @@
+@if (auth.user(); as user) {
+  <div class="desk">
+    <app-sidebar />
+    <main>
+      <header>
+        <div class="d-flex align-items-center gap-2">
+          <app-avatar [name]="user.name" />
+          <div>
+            <p class="fw-bold break-anywhere">{{ user.name }}</p>
+            <p class="fs-14 text-secondary">حساب {{ roleLabels[user.role] }} · معاينة محلية</p>
+          </div>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-plain" routerLink="/home">الواجهة العامة</a>
+          @if (user.role === 'customer') {
+            <a class="btn btn-mint" routerLink="/customer/publish"><i class="fa-solid fa-plus" aria-hidden="true"></i> مشروع جديد</a>
+          }
+        </div>
+      </header>
+      <router-outlet />
+    </main>
+  </div>
+}

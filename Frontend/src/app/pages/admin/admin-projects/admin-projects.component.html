@@ -1,0 +1,19 @@
+<app-admin-title heading="المشاريع" />
+<app-list-search [(value)]="search" />
+<app-data-table caption="إدارة المشاريع" [headers]="['المشروع', 'الميزانية', 'تاريخ النشر', 'الحالة', 'الإجراء']" [rowCount]="rows().length">
+  @for (project of rows(); track project.id) {
+    <tr>
+      <td>{{ project.title }}</td>
+      <td>{{ project.amount | arNumber }} {{ project.currency }}</td>
+      <td>{{ project.at | arDate }}</td>
+      <td><span class="tag">{{ statusLabels[project.status] }}</span></td>
+      <td>
+        @if (project.status === 'completed' || project.status === 'cancelled') {
+          —
+        } @else {
+          <button type="button" class="btn btn-remove" (click)="cancel(project.id)">إلغاء المشروع</button>
+        }
+      </td>
+    </tr>
+  }
+</app-data-table>

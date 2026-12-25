@@ -1,0 +1,26 @@
+<app-page-title [heading]="isProvider() ? 'طلبات الخدمة الواردة' : 'طلباتي'" intro="تابع الطلبات المباشرة بدون نشر مشروع عام." />
+@if (rows().length) {
+  <div class="stack-sm">
+    @for (row of rows(); track row.request.id) {
+      <article class="panel">
+        <div class="cluster">
+          <app-avatar [name]="row.other?.name ?? ''" />
+          <h2 class="fs-6">{{ row.other?.name }}</h2>
+          <span class="tag">{{ labels[row.request.state] }}</span>
+        </div>
+        <p class="fs-14 lh-7 break-anywhere mt-2">{{ row.request.text }}</p>
+        <div class="cluster mt-2">
+          @if (isProvider() && row.request.state === 'pending') {
+            <button type="button" class="btn btn-mint" (click)="respond(row.request.id, 'accepted')">قبول الطلب</button>
+            <button type="button" class="btn btn-plain" (click)="respond(row.request.id, 'declined')">رفض الطلب</button>
+          }
+          @if (row.other; as other) {
+            <button type="button" class="btn btn-plain" (click)="messages.startChat(other.id)">مراسلة</button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+} @else {
+  <app-empty-state message="لا توجد طلبات مباشرة بعد." />
+}

@@ -1,0 +1,92 @@
+@if (project(); as project) {
+  <section class="stack">
+    <app-page-title
+      [badge]="statusLabels[project.status]"
+      [heading]="project.title"
+      [intro]="'نُشر في ' + (project.at | arDate) + ' · ' + (users.nameOf(project.owner) || 'عميل خدماتي')" />
+
+    <div class="layout">
+      <article class="panel">
+        <h2 class="block-title">وصف المشروع</h2>
+        <p class="description mt-3 break-anywhere">{{ project.text }}</p>
+        <app-attachment-list [attachments]="project.attachments" />
+      </article>
+      <aside class="panel">
+        <h2 class="block-title">ملخص المشروع</h2>
+        <dl class="facts fs-14 mt-3">
+          <div><dt>الميزانية</dt><dd>{{ project.amount | arNumber }} {{ project.currency }}</dd></div>
+          <div><dt>المدة</dt><dd>{{ project.days | arNumber }} يوم</dd></div>
+          <div><dt>التخصص</dt><dd>{{ project.specialty }}</dd></div>
+          <div><dt>الموقع</dt><dd>{{ project.location }}</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    @if (isOwner()) {
+      <div class="cluster">
+        @if (project.status === 'selected') {
+          <button type="button" class="btn btn-mint" (click)="changeStatus('active')">بدء التنفيذ</button>
+        }
+        @if (project.status === 'active') {
+          <button type="button" class="btn btn-mint" (click)="askComplete()">تأكيد الاكتمال</button>
+        }
+        @if (canCancel(project.status)) {
+          <button type="button" class="btn btn-remove" (click)="askCancel()">إلغاء المشروع</button>
+        }
+      </div>
+      <h2 class="h3">مقارنة العروض <span class="fs-6 text-teal">({{ proposals().length | arNumber }})</span></h2>
+      <app-offer-list
+        [offers]="proposals()"
+        [canAccept]="true"
+        [canContact]="true"
+        (contact)="messages.startChat($event)"
+        (accept)="askAccept($event)" />
+
+      @if (canReview()) {
+        <form class="panel stack-sm" appArabicValidation [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+          <h2 class="block-title">أضف تقييمك</h2>
+          <label class="field-label">
+            التقييم من خمسة
+            <select class="form-select" formControlName="stars">
+              @for (value of starOptions; track value) {
+                <option [value]="value">{{ value | arNumber }}</option>
+              }
+            </select>
+          </label>
+          <label class="field-label">كيف كانت تجربتك؟<textarea class="form-control" rows="4" formControlName="text" required></textarea></label>
+          <button type="submit" class="btn btn-mint align-self-start">نشر التقييم</button>
+        </form>
+      }
+    }
+
+    @if (isProvider()) {
+      @if (myOffers().length) {
+        <h2 class="block-title">عرضك على المشروع</h2>
+        <app-offer-list [offers]="myOffers()" />
+      } @else if (project.status === 'open') {
+        <form class="panel stack form-narrow w-100" ngNativeValidate appArabicValidation [formGroup]="offerForm" (ngSubmit)="submitOffer()">
+          <h2 class="h3">أرسل عرضك</h2>
+          <div class="row row-cols-1 row-cols-sm-2 g-3">
+            <div class="col"><label class="field-label">السعر المقترح ({{ project.currency }})<input class="form-control" type="number" min="1" formControlName="amount" required></label></div>
+            <div class="col"><label class="field-label">مدة التنفيذ بالأيام<input class="form-control" type="number" min="1" formControlName="days" required></label></div>
+          </div>
+          <label class="field-label">رسالة إلى العميل<textarea class="form-control" rows="4" formControlName="text" required></textarea></label>
+          <label class="field-label">تفاصيل العرض والتسليمات<textarea class="form-control" rows="4" formControlName="details" required></textarea></label>
+          <button type="submit" class="btn btn-mint align-self-start">إرسال العرض <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+        </form>
+      }
+      @if (chosen()?.provider === auth.user()?.id) {
+        <button type="button" class="btn btn-plain align-self-start" (click)="messages.startChat(project.owner)">مراسلة العميل</button>
+      }
+    }
+
+    @if (error()) {
+      <p class="notice notice-error" role="alert">{{ error() }}</p>
+    }
+    <app-confirm-dialog />
+  </section>
+} @else {
+  <app-empty-state message="هذا المشروع غير متاح لهذا الحساب.">
+    <a class="btn btn-mint" routerLink="/projects">سوق المشاريع</a>
+  </app-empty-state>
+}

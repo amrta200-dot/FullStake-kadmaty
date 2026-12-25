@@ -1,0 +1,30 @@
+<div class="page">
+  <div class="column">
+    <header>
+      <app-brand [large]="true" />
+      <div class="d-flex flex-wrap justify-content-end column-gap-3">
+        <a class="btn-text" routerLink="/home">تصفّح المنصة</a>
+        <button type="button" class="help" (click)="help.open()">
+          <i class="fa-regular fa-circle-question" aria-hidden="true"></i> المساعدة
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="form-column">
+        <router-outlet />
+        @if (auth.user()) {
+          <div class="mt-2"><a class="btn btn-plain" routerLink="/dashboard">العودة إلى لوحة حسابك الحالي</a></div>
+        }
+      </div>
+    </main>
+
+    <footer class="fs-14 text-secondary">
+      <span>© {{ year }} خدماتي</span>
+      <span class="d-flex align-items-center gap-2"><span class="dot"></span> معاينة تجربة الحساب</span>
+    </footer>
+  </div>
+
+  <app-auth-hero />
+  <app-help-dialog #help />
+</div>

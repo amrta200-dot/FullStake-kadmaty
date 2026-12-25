@@ -1,0 +1,13 @@
+<section class="welcome">
+  <span class="fs-14 fw-bold text-mint">مساحة العميل</span>
+  <h1 class="page-title mt-2" tabindex="-1">أهلًا، {{ auth.user()?.name }}</h1>
+  <p class="fs-14 lh-7 text-soft mt-2 mb-3">تابع العمل من أول طلب حتى تسليم المشروع.</p>
+  <a class="btn btn-mint" routerLink="/customer/my-projects">عرض مشاريعي <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+</section>
+
+<app-stats-grid [items]="stats()" />
+
+<div class="mt-4">
+  <h2 class="h4 mb-3">أحدث المشاريع</h2>
+  <app-project-list [projects]="latest()" />
+</div>

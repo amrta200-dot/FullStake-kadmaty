@@ -1,0 +1,12 @@
+:host { display: block; }
+.order { max-width: 15rem; }
+.terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--light);
+  font-size: 0.875rem;
+  font-weight: 700;
+}

@@ -1,0 +1,12 @@
+<app-admin-title heading="الخدمات المنشورة" />
+<app-list-search [(value)]="search" />
+<app-data-table caption="إدارة الخدمات" [headers]="['الخدمة', 'القسم', 'الحالة', 'الإجراء']" [rowCount]="rows().length">
+  @for (provider of rows(); track provider.id) {
+    <tr>
+      <td>{{ provider.title }}</td>
+      <td>{{ catalog.categoryName(provider.category) }}</td>
+      <td><span class="tag">{{ provider.active ? 'منشورة' : 'مخفية' }}</span></td>
+      <td><button type="button" class="btn btn-plain" (click)="toggle(provider)">{{ provider.active ? 'إخفاء' : 'نشر' }}</button></td>
+    </tr>
+  }
+</app-data-table>

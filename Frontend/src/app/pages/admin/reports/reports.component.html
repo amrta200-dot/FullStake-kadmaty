@@ -1,0 +1,18 @@
+<app-admin-title heading="البلاغات والتقييمات" />
+<app-data-table caption="إدارة البلاغات والتقييمات" [headers]="['التقييم', 'المحتوى', 'الحالة', 'الإجراء']" [rowCount]="reviews.reviews().length">
+  @for (review of reviews.reviews(); track review.id) {
+    <tr>
+      <td>{{ review.stars | arNumber }} من ٥</td>
+      <td>{{ review.text }}</td>
+      <td><span class="tag">{{ review.reported ? 'بلاغ قيد المراجعة' : 'منشور' }}</span></td>
+      <td>
+        <div class="cluster">
+          @if (review.reported) {
+            <button type="button" class="btn btn-plain" (click)="closeReport(review.id)">إغلاق البلاغ</button>
+          }
+          <button type="button" class="btn btn-remove" (click)="remove(review.id)">إزالة</button>
+        </div>
+      </td>
+    </tr>
+  }
+</app-data-table>

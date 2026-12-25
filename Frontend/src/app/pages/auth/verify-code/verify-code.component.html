@@ -1,0 +1,27 @@
+<app-auth-heading
+  badge="التحقق من البريد"
+  icon="fa-envelope"
+  heading="تأكيد بريدك الإلكتروني"
+  description="أدخل رمز التحقق المكوّن من ستة أرقام للبريد التالي:" />
+
+@if (flow.challenge(); as challenge) {
+  <p class="email fs-15 fw-bold text-teal break-anywhere" dir="ltr">{{ challenge.email }}</p>
+
+  <form class="stack control-lg" (submit)="$event.preventDefault(); submit()">
+    <app-code-input [digits]="digits()" [invalid]="!!error()" (digitsChange)="setDigits($event)" />
+    @if (!expired()) {
+      <p class="notice" role="status">رمز المعاينة: <b class="code mx-1" dir="ltr">{{ challenge.code }}</b> · صالح لخمس دقائق. لا يُرسل بريد في المعاينة.</p>
+    }
+    @if (error() || expired()) {
+      <p class="notice notice-error" role="alert">{{ error() || 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا للمتابعة.' }}</p>
+    }
+    <button type="submit" class="btn btn-mint btn-wide">تأكيد الرمز <i class="fa-solid fa-check" aria-hidden="true"></i></button>
+  </form>
+
+  <div class="cluster justify-content-between mt-2">
+    <button type="button" class="btn-text" (click)="back()"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> تعديل البريد</button>
+    <button type="button" class="btn-text" [disabled]="wait() > 0" (click)="resend()">
+      {{ wait() > 0 ? 'إعادة الإرسال بعد ' + wait() + ' ث' : 'إعادة إرسال الرمز' }}
+    </button>
+  </div>
+}

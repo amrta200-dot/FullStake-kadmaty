@@ -1,0 +1,22 @@
+@if (projects().length) {
+  <div class="stack-sm">
+    @for (project of projects(); track project.id) {
+      <article class="panel">
+        <div class="cluster">
+          <span class="tag">{{ statusLabels[project.status] }}</span>
+          <span class="fs-14 text-secondary">{{ project.at | arDate }} · {{ catalog.categoryName(project.category) || project.specialty }}</span>
+        </div>
+        <h2 class="block-title break-anywhere mt-2">{{ project.title }}</h2>
+        <p class="summary fs-14 lh-7 text-secondary break-anywhere mt-2">{{ project.text }}</p>
+        <div class="cluster justify-content-between border-top pt-3 mt-3">
+          <p class="fs-14 fw-bold">{{ project.amount | arNumber }} {{ project.currency }} · {{ project.days | arNumber }} يوم · {{ project.location }}</p>
+          <a class="btn btn-plain" [routerLink]="['/projects', project.id]">
+            التفاصيل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+} @else {
+  <app-empty-state message="لا توجد مشاريع مطابقة الآن." />
+}

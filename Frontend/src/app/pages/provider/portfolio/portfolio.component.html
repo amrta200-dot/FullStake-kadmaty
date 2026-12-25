@@ -1,0 +1,13 @@
+<app-page-title heading="معرض أعمالي" intro="أضف أعمالك السابقة ليطّلع عليها العملاء في ملفك العام." />
+<div class="panel stack-sm form-narrow">
+  @for (item of profile()?.works ?? []; track $index) {
+    <div class="cluster justify-content-between border-bottom pb-2">
+      <p class="min-w-0 fs-14 text-break">{{ item }}</p>
+      <button type="button" class="btn btn-plain" (click)="remove($index)">إزالة</button>
+    </div>
+  }
+  <form class="stack-sm" appArabicValidation (submit)="$event.preventDefault(); add()">
+    <label class="field-label">اسم العمل أو رابط معرضه<input class="form-control" [formControl]="work" required></label>
+    <button type="submit" class="btn btn-mint align-self-start">إضافة عمل</button>
+  </form>
+</div>

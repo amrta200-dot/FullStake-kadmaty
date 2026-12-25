@@ -1,0 +1,59 @@
+@if (offers().length) {
+  <div class="stack-sm">
+    <label class="field-label order">
+      ترتيب العروض
+      <select class="form-select" (change)="changeOrder($event)">
+        <option value="">ترتيب الإضافة</option>
+        <option value="price">السعر الأقل</option>
+        <option value="days">المدة الأقصر</option>
+      </select>
+    </label>
+
+    <div class="row row-cols-1 row-cols-xl-2 g-3">
+      @for (offer of sorted(); track offer.id) {
+        @let project = projects.byId(offer.project);
+        @let person = users.byId(offer.provider);
+        @let rating = reviews.ratingOf(offer.provider);
+        <div class="col">
+          <article class="panel h-100">
+            <div class="cluster">
+              <app-avatar [name]="person?.name ?? ''" />
+              <div>
+                <h3 class="fs-6">{{ person?.name || 'مقدم خدمة' }}</h3>
+                <p class="fs-14 text-secondary">{{ project?.title }}</p>
+                <p class="fs-14 text-teal">
+                  @if (rating !== null) {
+                    ★ {{ rating | arNumber }} · {{ reviews.forProvider(offer.provider).length | arNumber }} تقييم
+                  } @else {
+                    لا تقييمات بعد
+                  }
+                </p>
+              </div>
+              @if (project?.accepted === offer.id) {
+                <span class="tag">العرض المختار</span>
+              }
+            </div>
+            <div class="terms my-3">
+              <span>{{ offer.amount | arNumber }} {{ project?.currency }}</span>
+              <span>{{ offer.days | arNumber }} يوم</span>
+            </div>
+            <p class="fs-14 lh-7 break-anywhere">{{ offer.text }}</p>
+            <p class="fs-14 lh-7 text-secondary break-anywhere">{{ offer.details }}</p>
+            @if (canAccept() || canContact()) {
+              <div class="cluster mt-3">
+                @if (canAccept() && project?.status === 'open') {
+                  <button type="button" class="btn btn-mint" (click)="accept.emit(offer)">اختيار العرض</button>
+                }
+                @if (canContact()) {
+                  <button type="button" class="btn btn-plain" (click)="contact.emit(offer.provider)">مراسلة مقدم العرض</button>
+                }
+              </div>
+            }
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <app-empty-state message="لم تصل عروض إلى هذه القائمة بعد." />
+}

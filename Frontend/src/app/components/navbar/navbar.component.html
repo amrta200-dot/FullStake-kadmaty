@@ -1,0 +1,18 @@
+<header class="bar">
+  <div class="inner">
+    <app-brand />
+    <nav aria-label="القائمة الرئيسية">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="cluster">
+      @if (auth.user()) {
+        <a class="btn btn-petrol" routerLink="/dashboard">لوحة حسابي <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+      } @else {
+        <a class="btn-text px-2" routerLink="/auth/login">دخول</a>
+        <button type="button" class="btn btn-petrol" (click)="register()">إنشاء حساب</button>
+      }
+    </div>
+  </div>
+</header>

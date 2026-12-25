@@ -1,0 +1,23 @@
+dialog {
+  width: calc(100% - 2rem);
+  max-width: 430px;
+  max-height: 85dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 25px 50px rgb(0 0 0 / 25%);
+}
+.content { padding: 1.25rem; }
+@media (min-width: 576px) {
+  .content { padding: 1.5rem; }
+}
+.close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+}
+.close:hover { background: var(--light); }

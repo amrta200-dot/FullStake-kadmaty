@@ -1,0 +1,5 @@
+<app-page-title heading="الإعدادات" intro="اضبط تفضيلات حسابك في المعاينة." />
+<form class="panel stack-sm form-narrow" (submit)="$event.preventDefault(); save()">
+  <label class="check fw-bold"><input type="checkbox" [formControl]="notices"> تفعيل مؤشر الرسائل غير المقروءة في القائمة</label>
+  <button type="submit" class="btn btn-mint align-self-start">حفظ التفضيلات</button>
+</form>

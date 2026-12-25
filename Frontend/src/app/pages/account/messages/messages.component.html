@@ -1,0 +1,75 @@
+<app-page-title badge="التواصل" heading="محادثاتي" intro="رسائلك وملفاتك مع الأطراف المشاركة فقط في هذه المعاينة." />
+
+<div class="layout">
+  <div class="panel list" [class.has-thread]="thread()">
+    <h2 class="fs-6 mb-3 px-2">قائمة المحادثات</h2>
+    @for (item of messages.myThreads(); track item.id) {
+      @let peer = peerOf(item);
+      @let last = item.messages.at(-1);
+      @let unread = messages.unreadCount(item);
+      <a class="row-link" [routerLink]="[auth.homePath(), 'messages', item.id]" [class.active]="item.id === threadId()" [attr.aria-current]="item.id === threadId() ? 'page' : null">
+        <app-avatar [name]="peer?.name ?? ''" />
+        <span class="min-w-0 flex-grow-1">
+          <strong class="d-block text-truncate fs-14">{{ peer?.name }}</strong>
+          <span class="d-block text-truncate fs-14 text-secondary">{{ last?.text || (last ? 'ملف مرفق' : 'ابدأ المحادثة') }}</span>
+        </span>
+        <span class="meta">
+          @if (last) {
+            {{ last.at | arDate: 'time' }}
+          }
+          @if (unread > 0) {
+            <span class="tag">{{ unread | arNumber }}</span>
+          }
+        </span>
+      </a>
+    } @empty {
+      <p class="fs-14 text-secondary px-2">لا توجد محادثات بعد.</p>
+    }
+  </div>
+
+  @if (thread() && other()) {
+    @let current = thread()!;
+    @let peer = other()!;
+    <section class="chat">
+      <header>
+        <a class="btn btn-plain d-lg-none" [routerLink]="[auth.homePath(), 'messages']">القائمة</a>
+        <app-avatar [name]="peer.name" />
+        <div class="min-w-0 flex-grow-1">
+          <h2 class="fs-6">{{ peer.name }}</h2>
+          <p class="fs-14 text-secondary">{{ peer.city }}</p>
+        </div>
+        @if (peer.role === 'provider') {
+          <a class="btn btn-plain" [routerLink]="['/providers', peer.id]">الملف الشخصي</a>
+        }
+      </header>
+
+      <div #log class="log" role="log" aria-label="الرسائل">
+        @for (message of current.messages; track message.id) {
+          @let own = message.from === auth.user()?.id;
+          <div class="bubble" [class.own]="own">
+            <p class="text fs-14 lh-7 break-anywhere">{{ message.text }}</p>
+            @if (message.attachment) {
+              <app-attachment-list [attachments]="[message.attachment]" />
+            }
+            <p class="fs-12 text-secondary mt-1">
+              {{ message.at | arDate: 'time' }}
+              @if (own) {
+                · {{ current.seen[peer.id] >= message.at ? 'تمت القراءة' : 'أُرسلت' }}
+              }
+            </p>
+          </div>
+        } @empty {
+          <p class="fs-14 text-secondary">لا توجد رسائل. ابدأ بإرسال تحية أو تفاصيل المشروع.</p>
+        }
+      </div>
+
+      <form class="composer" (submit)="$event.preventDefault(); send(fileInput)">
+        <input class="form-control" aria-label="الرسالة" placeholder="اكتب رسالتك…" [formControl]="text">
+        <button type="submit" class="btn btn-mint" [disabled]="!text.value.trim() && !file()">إرسال <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+        <label class="field-label">إرفاق صورة أو ملف<input #fileInput class="form-control" type="file" (change)="chooseFile($event)"></label>
+      </form>
+    </section>
+  } @else {
+    <app-empty-state [message]="threadId() ? 'المحادثة غير متاحة لحسابك.' : 'اختر محادثة لعرض الرسائل.'" />
+  }
+</div>

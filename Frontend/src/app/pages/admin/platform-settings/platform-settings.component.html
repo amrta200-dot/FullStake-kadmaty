@@ -1,0 +1,10 @@
+<app-admin-title heading="إعدادات المنصة" />
+<form class="panel stack form-narrow" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="save()">
+  <label class="field-label">اسم المنصة<input class="form-control" formControlName="name" required></label>
+  <label class="field-label">بريد التواصل<input class="form-control" type="email" formControlName="contact" required></label>
+  <label class="check fw-bold"><input type="checkbox" formControlName="accepting"> فتح نشر المشاريع للعميل</label>
+  @if (error()) {
+    <p class="notice notice-error" role="alert">{{ error() }}</p>
+  }
+  <button type="submit" class="btn btn-mint align-self-start">حفظ الإعدادات</button>
+</form>

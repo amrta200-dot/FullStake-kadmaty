@@ -1,0 +1,71 @@
+:host { display: none; }
+
+@media (min-width: 1024px) {
+  :host {
+    display: block;
+    position: sticky;
+    top: 1.75rem;
+    align-self: start;
+    height: calc(100dvh - 3.5rem);
+    min-height: 590px;
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--petrol);
+  color: #fff;
+}
+.photo, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo { z-index: -3; object-fit: cover; object-position: 48% 42%; }
+.shade {
+  z-index: -2;
+  background: linear-gradient(180deg, rgb(5 34 34 / 27%) 0%, transparent 30%, transparent 45%, rgb(5 31 31 / 93%) 87%, #092827 100%);
+}
+.rings {
+  position: absolute;
+  inset-inline-end: -7rem;
+  top: 14%;
+  z-index: -1;
+  width: 74%;
+  color: rgb(139 232 206 / 30%);
+  pointer-events: none;
+}
+.top, .bottom { position: absolute; inset-inline: 2rem; }
+.top { top: 2rem; display: flex; align-items: center; justify-content: space-between; }
+.bottom { bottom: 2rem; }
+@media (min-width: 1200px) {
+  .top, .bottom { inset-inline: 2.5rem; }
+  .top { top: 2.5rem; }
+  .bottom { bottom: 2.5rem; }
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  background: rgb(16 56 55 / 85%);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.spark { font-size: 1.75rem; }
+.rule { width: 2.5rem; height: 3px; margin-bottom: 1rem; border-radius: 999px; background: var(--mint); }
+h2 { font-size: clamp(32px, 3.4vw, 53px); font-weight: 800; line-height: 1.24; }
+.intro { max-width: 390px; margin-top: 1rem; }
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 25%);
+}
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mint); }
+.latin { color: #b8d5ce; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.19em; }

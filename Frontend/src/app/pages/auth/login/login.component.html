@@ -1,0 +1,31 @@
+<app-auth-heading
+  badge="بوابة الحساب"
+  icon="fa-shield-halved"
+  heading="أهلًا بعودتك"
+  description="سجّل دخولك للوصول إلى حسابك ومتابعة أعمالك على خدماتي." />
+
+<form class="stack control-lg" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="submit()">
+  <label class="field-label">
+    البريد الإلكتروني
+    <span class="with-icon">
+      <i class="fa-regular fa-envelope field-icon" aria-hidden="true"></i>
+      <input class="form-control has-icon text-end" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" formControlName="email" required>
+    </span>
+  </label>
+  <app-password-input label="كلمة المرور" autocomplete="current-password" placeholder="أدخل كلمة المرور" [lockIcon]="true" [control]="form.controls.password" />
+  <div class="cluster justify-content-between fs-14">
+    <label class="check fw-bold text-secondary" title="يُتذكّر البريد فقط في هذا التبويب">
+      <input type="checkbox" formControlName="remember"> تذكّرني
+    </label>
+    <a class="btn-text" routerLink="/auth/forgot-password">نسيت كلمة المرور؟</a>
+  </div>
+  @if (error()) {
+    <p class="notice notice-error" role="alert">{{ error() }}</p>
+  }
+  <button type="submit" class="btn btn-mint btn-wide">تسجيل الدخول <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+</form>
+
+<div class="cluster justify-content-center border-top mt-4 pt-2 fs-14 text-secondary">
+  <span>ليس لديك حساب؟</span>
+  <button type="button" class="btn-text" (click)="register()">أنشئ حسابًا جديدًا</button>
+</div>

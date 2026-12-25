@@ -1,0 +1,62 @@
+@if (!settings().accepting) {
+  <app-empty-state message="نشر المشاريع متوقف مؤقتًا." />
+} @else {
+  <app-page-title badge="مشروع جديد" heading="ما الذي تريد إنجازه؟" intro="كلما كانت التفاصيل أوضح، كانت العروض أقرب إلى احتياجك." />
+
+  <form class="stack project-form" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="submit()">
+    <fieldset class="panel stack">
+      <legend class="step-title">١ · تفاصيل العمل</legend>
+      <label class="field-label">عنوان المشروع<input class="form-control" formControlName="title" placeholder="مثال: تصميم مساحة معيشة عائلية" maxlength="100" required></label>
+      <label class="field-label">الوصف التفصيلي<textarea class="form-control" rows="4" formControlName="text" placeholder="اذكر المطلوب، وما تتوقع استلامه عند اكتمال العمل." required></textarea></label>
+      <div class="row row-cols-1 row-cols-sm-2 g-3">
+        <div class="col">
+          <label class="field-label">
+            القسم
+            <select class="form-select" formControlName="category" required (change)="form.controls.specialty.setValue('')">
+              <option value="">اختر القسم</option>
+              @for (category of catalog.categories(); track category.id) {
+                <option [value]="category.id">{{ category.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        <div class="col">
+          <label class="field-label">
+            التخصص
+            <select class="form-select" formControlName="specialty" required>
+              <option value="">اختر التخصص</option>
+              @for (job of jobs(); track job) {
+                <option [value]="job">{{ job }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="panel stack">
+      <legend class="step-title">٢ · الميزانية والتنفيذ</legend>
+      <div class="row row-cols-1 row-cols-sm-3 g-3">
+        <div class="col"><label class="field-label">الميزانية<input class="form-control" type="number" min="1" formControlName="amount" required></label></div>
+        <div class="col">
+          <label class="field-label">
+            العملة
+            <select class="form-select" formControlName="currency">
+              @for (currency of currencies; track currency) {
+                <option [value]="currency">{{ currency }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        <div class="col"><label class="field-label">المدة بالأيام<input class="form-control" type="number" min="1" max="730" formControlName="days" required></label></div>
+      </div>
+      <label class="field-label">الموقع<input class="form-control" formControlName="location" placeholder="مثال: الرياض، السعودية أو عن بُعد" required></label>
+      <label class="field-label">مرفقات (اختياري)<input class="form-control" type="file" multiple (change)="chooseFiles($event)"></label>
+    </fieldset>
+
+    @if (error()) {
+      <p class="notice notice-error" role="alert">{{ error() }}</p>
+    }
+    <button type="submit" class="btn btn-mint align-self-start">نشر المشروع <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+  </form>
+}

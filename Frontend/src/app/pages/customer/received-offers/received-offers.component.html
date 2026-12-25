@@ -1,0 +1,7 @@
+<app-page-title heading="العروض المستلمة" intro="افتح المشروع لمقارنة العروض واتخاذ القرار." />
+<div class="cluster mb-3">
+  @for (project of projects(); track project.id) {
+    <a class="btn btn-plain" [routerLink]="['/projects', project.id]">{{ project.title }} <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+  }
+</div>
+<app-offer-list [offers]="offers()" />

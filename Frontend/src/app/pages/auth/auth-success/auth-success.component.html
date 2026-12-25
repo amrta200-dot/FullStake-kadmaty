@@ -1,0 +1,9 @@
+<app-auth-heading
+  badge="تم بنجاح"
+  icon="fa-check"
+  [heading]="registered() ? 'حسابك جاهز' : 'تم تحديث كلمة المرور'"
+  [description]="registered()
+    ? 'تم التحقق من بريدك وإنشاء حسابك في هذه المعاينة. يمكنك تسجيل الدخول الآن.'
+    : 'يمكنك الآن تسجيل الدخول إلى حسابك التجريبي بكلمة المرور الجديدة.'" />
+
+<a class="btn btn-mint btn-wide" routerLink="/auth/login">انتقل إلى تسجيل الدخول <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>

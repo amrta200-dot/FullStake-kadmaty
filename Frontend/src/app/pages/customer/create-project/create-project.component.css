@@ -1,0 +1,11 @@
+:host { display: block; }
+.project-form { max-width: 48rem; }
+.step-title {
+  width: auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 700;
+}

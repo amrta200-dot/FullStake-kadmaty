@@ -1,0 +1,30 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: right;
+}
+.logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 13px;
+  background: var(--petrol);
+  color: var(--mint);
+  font-size: 1.3rem;
+}
+.words { display: grid; line-height: 1; }
+.words strong { font-size: 1.5rem; line-height: 1; letter-spacing: -0.025em; }
+.words span {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.large .words strong { font-size: 25px; font-weight: 800; }

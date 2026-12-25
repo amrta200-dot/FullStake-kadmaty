@@ -1,0 +1,35 @@
+<section class="stack">
+  <app-page-title
+    [badge]="auth.user()?.role === 'owner' ? 'مركز تحكم المالك' : 'مساحة إدارة المنصة'"
+    heading="أداء المنصة"
+    intro="تعكس الأرقام والتغييرات بيانات هذه المعاينة فقط." />
+
+  <app-stats-grid [items]="stats()" />
+
+  <div class="row row-cols-1 row-cols-lg-2 g-3">
+    <div class="col">
+      <div class="panel h-100">
+        <h2 class="block-title mb-3">توزيع حالات المشاريع</h2>
+        <ul class="stack">
+          @for (row of statusRows(); track row.status) {
+            <li>
+              <div class="d-flex justify-content-between fs-14 fw-bold mb-1"><span>{{ statusLabels[row.status] }}</span><span>{{ row.count | arNumber }}</span></div>
+              <div class="track"><div class="fill" [style.width.%]="row.percent"></div></div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel h-100">
+        <h2 class="block-title mb-3">آخر المشاريع</h2>
+        @for (project of latest(); track project.id) {
+          <div class="recent">
+            <span class="fs-14 fw-bold">{{ project.title }}</span>
+            <span class="tag">{{ statusLabels[project.status] }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<dialog #dialog aria-labelledby="help-title" (click)="closeOnBackdrop($event)">
+  <div class="content">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+      <h2 id="help-title" class="block-title fw-extra">المساعدة في المعاينة</h2>
+      <button type="button" class="close" aria-label="إغلاق المساعدة" (click)="close()">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="fs-14 lh-7 text-secondary mb-3">
+      يمكنك إنشاء حساب ببيانات تجريبية، أو استخدام الحساب الجاهز. تظهر رموز التحقق داخل المعاينة بدلًا من إرسالها بالبريد.
+      تُمسح الحسابات عند إعادة تحميل الصفحة، ويحفظ خيار «تذكّرني» البريد فقط حتى إغلاق التبويب.
+    </p>
+    <div class="row row-cols-2 g-2">
+      @for (person of accounts; track person.id) {
+        <div class="col">
+          <button type="button" class="btn btn-plain w-100" (click)="useAccount(person)">تجربة {{ roleLabels[person.role] }}</button>
+        </div>
+      }
+    </div>
+  </div>
+</dialog>

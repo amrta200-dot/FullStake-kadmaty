@@ -1,0 +1,11 @@
+:host { display: block; }
+app-page-title { margin-bottom: 0.25rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.description { line-height: 2rem; white-space: pre-wrap; }
+.facts > div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0; }
+.facts > div + div { border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-weight: 400; }
+.facts dd { font-weight: 700; text-align: end; }
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 280px; }
+}

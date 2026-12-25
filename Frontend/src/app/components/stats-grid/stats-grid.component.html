@@ -1,0 +1,10 @@
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+  @for (item of items(); track item.label) {
+    <div class="col">
+      <article class="panel stat h-100">
+        <p class="fs-14 fw-bold text-secondary">{{ item.label }}</p>
+        <p class="value mt-2">{{ isNumber(item.value) ? (item.value | arNumber) : item.value }}</p>
+      </article>
+    </div>
+  }
+</div>

@@ -1,0 +1,22 @@
+<article class="panel card-body-stack">
+  <div class="d-flex align-items-center gap-2">
+    <app-avatar [name]="person()?.name ?? ''" [index]="index()" />
+    <div class="min-w-0">
+      <h3 class="fs-6 break-anywhere">{{ person()?.name }}</h3>
+      <p class="fs-14 text-secondary">{{ provider().title }}</p>
+    </div>
+  </div>
+  <p class="fs-14 lh-7 text-secondary">{{ person()?.city || 'عن بُعد' }} · {{ provider().experience | arNumber }} سنوات خبرة</p>
+  <div class="cluster justify-content-between border-top pt-3 mt-auto">
+    <span class="fs-14 fw-bold text-teal">
+      @if (rating() !== null) {
+        ★ {{ rating()! | arNumber }}
+      } @else {
+        مقدم خدمة جديد
+      }
+    </span>
+    <a class="btn btn-plain" [routerLink]="['/providers', provider().id]">
+      عرض الملف <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

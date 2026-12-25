@@ -1,0 +1,19 @@
+<app-admin-title heading="العروض" />
+<app-list-search [(value)]="search" />
+<app-data-table caption="إدارة العروض" [headers]="['المشروع', 'مقدم العرض', 'السعر', 'المدة', 'الإجراء']" [rowCount]="rows().length">
+  @for (row of rows(); track row.offer.id) {
+    <tr>
+      <td>{{ row.project?.title }}</td>
+      <td>{{ row.providerName }}</td>
+      <td>{{ row.offer.amount | arNumber }} {{ row.project?.currency }}</td>
+      <td>{{ row.offer.days | arNumber }} يوم</td>
+      <td>
+        @if (row.project?.accepted === row.offer.id) {
+          <span class="tag">عرض مختار</span>
+        } @else {
+          <button type="button" class="btn btn-remove" (click)="remove(row.offer.id)">إزالة</button>
+        }
+      </td>
+    </tr>
+  }
+</app-data-table>

@@ -1,0 +1,14 @@
+:host { display: block; }
+app-page-title { margin-bottom: 0.25rem; }
+.track { height: 0.5rem; border-radius: 999px; background: var(--light); }
+.fill { height: 100%; border-radius: 999px; background: var(--teal); }
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.recent:last-child { border-bottom: 0; }

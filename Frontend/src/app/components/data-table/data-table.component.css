@@ -1,0 +1,9 @@
+:host { display: block; }
+.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+table { width: 100%; min-width: 530px; font-size: 0.875rem; text-align: right; }
+thead { background: var(--light); }
+th { padding: 0.75rem 1rem; font-weight: 700; }
+
+/* The rows come from the parent page, so they need ::ng-deep. */
+:host ::ng-deep td { max-width: 20rem; padding: 0.5rem 1rem; overflow-wrap: anywhere; }
+:host ::ng-deep tbody tr + tr { border-top: 1px solid var(--line); }

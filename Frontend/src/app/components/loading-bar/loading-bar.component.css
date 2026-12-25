@@ -1,0 +1,14 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1090;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--mint), var(--teal));
+  background-size: 200% 100%;
+  animation: slide 1.2s linear infinite;
+}
+
+@keyframes slide {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}

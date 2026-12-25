@@ -1,0 +1,24 @@
+<aside class="hero" aria-label="عن خدماتي">
+  @if (!imageMissing()) {
+    <img class="photo" src="assets/images/khadamaty-portrait.webp" alt="" (error)="imageMissing.set(true)">
+  }
+  <div class="shade"></div>
+  <svg class="rings" aria-hidden="true" viewBox="0 0 370 470" fill="none">
+    <ellipse cx="185" cy="235" rx="162" ry="217" transform="rotate(27 185 235)" stroke="currentColor" />
+    <ellipse cx="185" cy="235" rx="138" ry="191" transform="rotate(27 185 235)" stroke="currentColor" />
+    <ellipse cx="185" cy="235" rx="114" ry="165" transform="rotate(27 185 235)" stroke="currentColor" />
+  </svg>
+  <div class="top">
+    <span class="pill"><i class="fa-solid fa-wand-magic-sparkles text-mint" aria-hidden="true"></i> منصة للخدمات والمشاريع</span>
+    <i class="fa-solid fa-wand-magic-sparkles text-mint spark" aria-hidden="true"></i>
+  </div>
+  <div class="bottom">
+    <div class="rule"></div>
+    <h2>كل مهارةٍ لها فرصة.<br><span class="text-mint">وكل فكرةٍ لها خبير.</span></h2>
+    <p class="intro fs-15 text-soft">من أول فكرة إلى آخر تفصيل، خدماتي تجمعك بالمحترفين الذين يساعدونك على إنجاز ما يهمّك.</p>
+    <div class="foot">
+      <span class="d-flex align-items-center gap-2 fs-14 fw-semibold text-soft"><span class="dot"></span> خبرات متنوعة، في مكان واحد</span>
+      <span class="latin" dir="ltr">KHADAMATY</span>
+    </div>
+  </div>
+</aside>

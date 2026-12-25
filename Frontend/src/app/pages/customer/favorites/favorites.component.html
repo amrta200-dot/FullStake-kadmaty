@@ -1,0 +1,12 @@
+<app-page-title heading="المفضلة" intro="احتفظ بملفات الخبراء الذين تريد الرجوع إليهم." />
+@if (providers().length) {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+    @for (provider of providers(); track provider.id) {
+      <div class="col"><app-provider-card [provider]="provider" /></div>
+    }
+  </div>
+} @else {
+  <app-empty-state message="لم تضف مقدمي خدمات إلى المفضلة.">
+    <a class="btn btn-mint" routerLink="/services">تصفح الخدمات</a>
+  </app-empty-state>
+}

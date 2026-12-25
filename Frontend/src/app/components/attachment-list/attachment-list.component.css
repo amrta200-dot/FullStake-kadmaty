@@ -1,0 +1,14 @@
+:host { display: block; }
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  text-decoration: none;
+}
+.file img { width: 2rem; height: 2rem; border-radius: 0.25rem; object-fit: cover; }

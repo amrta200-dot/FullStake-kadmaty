@@ -1,0 +1,13 @@
+.toast-box {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  z-index: 1080;
+  max-width: calc(100% - 2rem);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--petrol);
+  color: #fff;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 18%);
+}

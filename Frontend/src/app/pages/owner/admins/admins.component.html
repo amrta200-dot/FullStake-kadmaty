@@ -1,0 +1,39 @@
+<app-admin-title heading="المديرون والصلاحيات" />
+<div class="stack">
+  <app-data-table caption="المديرون والصلاحيات" [headers]="['المدير', 'الصلاحيات', 'الإجراء']" [rowCount]="admins().length">
+    @for (admin of admins(); track admin.id) {
+      <tr>
+        <td>{{ admin.name }}</td>
+        <td>{{ describe(admin) }}</td>
+        <td><button type="button" class="btn btn-plain" (click)="edit(admin)">تعديل الصلاحيات</button></td>
+      </tr>
+    }
+  </app-data-table>
+
+  <form class="panel stack-sm form-narrow" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="save()">
+    <h2 class="block-title">{{ editing() ? 'صلاحيات ' + editing()!.name : 'إنشاء مدير تجريبي' }}</h2>
+    @if (!editing()) {
+      <label class="field-label">الاسم<input class="form-control" formControlName="name" required></label>
+      <label class="field-label">البريد الإلكتروني<input class="form-control" type="email" formControlName="email" required></label>
+      <p class="fs-14 text-secondary">يمكن للمدير الجديد استخدام كلمة المرور التجريبية <b dir="ltr">Demo1234</b> في هذه المعاينة فقط.</p>
+    }
+    <fieldset>
+      <legend class="fw-bold">الصلاحيات</legend>
+      @for (permission of permissions; track permission) {
+        <label class="check">
+          <input type="checkbox" [checked]="selected().includes(permission)" (change)="toggle(permission)">
+          {{ labels[permission] }}
+        </label>
+      }
+    </fieldset>
+    @if (error()) {
+      <p class="notice notice-error" role="alert">{{ error() }}</p>
+    }
+    <div class="cluster">
+      <button type="submit" class="btn btn-mint">{{ editing() ? 'حفظ الصلاحيات' : 'إنشاء مدير' }}</button>
+      @if (editing()) {
+        <button type="button" class="btn btn-plain" (click)="edit(null)">إلغاء التعديل</button>
+      }
+    </div>
+  </form>
+</div>

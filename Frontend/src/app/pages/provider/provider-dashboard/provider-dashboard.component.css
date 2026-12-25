@@ -1,0 +1,5 @@
+:host { display: block; }
+.welcome { margin-bottom: 1rem; padding: 1.25rem; border-radius: 1.5rem; background: var(--light); }
+@media (min-width: 576px) {
+  .welcome { padding: 2rem; }
+}

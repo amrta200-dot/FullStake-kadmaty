@@ -1,0 +1,27 @@
+<app-admin-title heading="الأقسام والتخصصات" />
+<div class="stack">
+  <app-data-table caption="الأقسام والتخصصات" [headers]="['القسم', 'التخصصات', 'الإجراء']" [rowCount]="catalog.categories().length">
+    @for (category of catalog.categories(); track category.id) {
+      <tr>
+        <td>{{ category.name }}</td>
+        <td>{{ category.jobs.join('، ') }}</td>
+        <td><button type="button" class="btn btn-plain" (click)="edit(category)">تعديل</button></td>
+      </tr>
+    }
+  </app-data-table>
+
+  <form class="panel stack-sm form-narrow" ngNativeValidate appArabicValidation [formGroup]="form" (ngSubmit)="save()">
+    <h2 class="block-title">{{ editing() ? 'تعديل: ' + editing()!.name : 'إضافة قسم' }}</h2>
+    <label class="field-label">اسم القسم<input class="form-control" formControlName="name" required></label>
+    <label class="field-label">التخصصات مفصولة بفواصل<input class="form-control" formControlName="jobs" required></label>
+    @if (error()) {
+      <p class="notice notice-error" role="alert">{{ error() }}</p>
+    }
+    <div class="cluster">
+      <button type="submit" class="btn btn-mint">حفظ القسم</button>
+      @if (editing()) {
+        <button type="button" class="btn btn-plain" (click)="edit(null)">إلغاء التعديل</button>
+      }
+    </div>
+  </form>
+</div>

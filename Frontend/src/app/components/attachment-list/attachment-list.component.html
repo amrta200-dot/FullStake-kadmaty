@@ -1,0 +1,12 @@
+@if (attachments().length) {
+  <div class="cluster mt-2">
+    @for (item of attachments(); track $index) {
+      <a class="file fs-14 fw-bold text-teal break-anywhere" [href]="link(item.url)" [download]="item.name">
+        @if (item.image) {
+          <img alt="" [src]="link(item.url)" (error)="hide($event)">
+        }
+        <span class="min-w-0">{{ item.name }}</span>
+      </a>
+    }
+  </div>
+}

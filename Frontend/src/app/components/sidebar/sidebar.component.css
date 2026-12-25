@@ -1,0 +1,74 @@
+:host { display: block; border-bottom: 1px solid var(--line); background: #fff; }
+:host.dark { background: #0d2b2b; color: #fff; }
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 1rem; }
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+nav { display: none; flex-direction: column; gap: 0.25rem; padding: 0 0.75rem 1rem; }
+nav.open { display: flex; }
+.role { padding: 0.5rem; color: var(--muted); font-size: 0.875rem; font-weight: 700; }
+.item, .logout {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: none;
+}
+.item { border-radius: 0.75rem; }
+.item:hover { background: var(--light); }
+.item.active { background: var(--light); color: var(--teal); }
+.logout {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--teal);
+}
+
+:host.dark .role, :host.dark .logout { color: var(--mint); }
+:host.dark .logout { border-color: rgb(255 255 255 / 25%); }
+:host.dark .item { color: #fff; }
+:host.dark .item:hover { background: rgb(255 255 255 / 15%); }
+:host.dark .item.active { background: var(--mint); color: var(--ink); }
+
+@media (min-width: 1024px) {
+  :host {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+  .head { display: block; padding-inline: 1.25rem; }
+  .menu-button { display: none; }
+  nav { display: flex; padding-inline: 1rem; }
+}

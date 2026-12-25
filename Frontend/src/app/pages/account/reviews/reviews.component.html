@@ -1,0 +1,18 @@
+<app-page-title heading="التقييمات" [intro]="isProvider() ? 'ما كتبه العملاء عن تجربتهم معك.' : 'تقييماتك على المشاريع المكتملة.'" />
+@if (reviews().length) {
+  <div class="stack-sm">
+    @for (review of reviews(); track review.id) {
+      <article class="panel">
+        <span class="tag">★ {{ review.stars | arNumber }} من ٥</span>
+        <p class="lh-7 mt-2">{{ review.text }}</p>
+        @if (isProvider()) {
+          <button type="button" class="btn btn-plain mt-2" [disabled]="review.reported" (click)="report(review.id)">
+            {{ review.reported ? 'قيد المراجعة' : 'الإبلاغ عن التقييم' }}
+          </button>
+        }
+      </article>
+    }
+  </div>
+} @else {
+  <app-empty-state message="لا توجد تقييمات بعد." />
+}

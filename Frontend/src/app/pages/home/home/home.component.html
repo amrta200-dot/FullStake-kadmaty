@@ -1,0 +1,111 @@
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> سوق الخدمات والمشاريع</span>
+    <h1 tabindex="-1">خبرة تجدها.<br><span class="text-mint">وفكرة تنجزها.</span></h1>
+    <p class="lead-text text-soft">من صيانة بيتك إلى إطلاق مشروعك، ابحث عن محترف أو انشر ما تحتاجه ودع الخبرات المناسبة تصل إليك.</p>
+    <form class="search" (submit)="$event.preventDefault(); submitSearch()">
+      <input [formControl]="search" aria-label="ابحث عن خدمة" placeholder="مثل: تصميم داخلي، صيانة منزلية">
+      <button type="submit" class="btn btn-mint"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> بحث</button>
+    </form>
+  </div>
+  <div class="hero-image">
+    @if (!imageMissing()) {
+      <img src="assets/images/khadamaty-market.webp" alt="محترفان يراجعان مخططًا في ورشة عمل" (error)="imageMissing.set(true)">
+    } @else {
+      <div class="image-fallback text-mint"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></div>
+    }
+    <span class="caption">مساحة تجمع أصحاب الأفكار والخبرات</span>
+  </div>
+</section>
+
+<section aria-labelledby="cat-title">
+  <div class="cluster justify-content-between align-items-end mb-4">
+    <div>
+      <span class="tag">مجالات متنوعة</span>
+      <h2 id="cat-title" class="section-title mt-2">ما الخدمة التي تبحث عنها؟</h2>
+    </div>
+    <a class="btn btn-plain" routerLink="/services">جميع الخدمات <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+  </div>
+  <div class="categories">
+    @for (category of catalog.categories(); track category.id) {
+      <a class="category" [routerLink]="['/services', category.id]">
+        <span class="category-icon"><i class="fa-solid" [class]="category.icon" aria-hidden="true"></i></span>
+        {{ category.name }}
+      </a>
+    }
+  </div>
+</section>
+
+<section>
+  <div class="mb-4">
+    <span class="tag">تعرّف على الخبرات</span>
+    <h2 class="section-title mt-2">مقدمو خدمات مميزون</h2>
+  </div>
+  @if (featured().length) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      @for (provider of featured(); track provider.id) {
+        <div class="col"><app-provider-card [provider]="provider" [index]="$index" /></div>
+      }
+    </div>
+  } @else {
+    <app-empty-state message="لا توجد ملفات منشورة الآن." />
+  }
+</section>
+
+<section id="how-market" class="how">
+  <span class="tag bg-white">من البحث إلى الإنجاز</span>
+  <h2 class="section-title mt-2">كيف تعمل خدماتي؟</h2>
+  <div class="row g-4 mt-0">
+    @for (step of steps; track step.number) {
+      <div class="col-12 col-md-4">
+        <div class="step">
+          <span class="fs-5 fw-bold text-teal">{{ step.number }}</span>
+          <h3 class="block-title mt-2">{{ step.title }}</h3>
+          <p class="fs-14 lh-7 text-secondary mt-2">{{ step.text }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="row row-cols-1 row-cols-lg-2 g-3">
+  <div class="col">
+    <div class="promo dark h-100">
+      <i class="fa-solid fa-file-lines text-mint promo-icon" aria-hidden="true"></i>
+      <h2 class="section-title mt-3">عندك مشروع؟ ابدأ من هنا.</h2>
+      <p class="lh-7 text-soft mt-3 mb-4">شارك المتطلبات والميزانية والمدة، واستقبل عروضًا مبنية على احتياجك.</p>
+      <button type="button" class="btn btn-mint" (click)="publish()">انشر مشروعك <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="col">
+    <div class="promo light h-100">
+      <i class="fa-solid fa-wand-magic-sparkles text-teal promo-icon" aria-hidden="true"></i>
+      <h2 class="section-title mt-3">حوّل خبرتك إلى فرص.</h2>
+      <p class="lh-7 text-secondary mt-3 mb-4">اعرض أعمالك وتصفّح المشاريع المناسبة لتخصصك وقدّم عروضك بشروط واضحة.</p>
+      <button type="button" class="btn btn-plain" (click)="findWork()">استكشف فرص العمل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="row row-cols-1 row-cols-lg-2 g-4 align-items-start">
+  <div class="col">
+    <span class="tag">لماذا خدماتي؟</span>
+    <h2 class="section-title mt-2">قرار أوضح، وتواصل أسهل</h2>
+    <ul class="stack-sm mt-4">
+      @for (item of benefits; track item) {
+        <li class="d-flex gap-2 fs-14 fw-bold"><i class="fa-solid fa-check text-teal mt-1" aria-hidden="true"></i>{{ item }}</li>
+      }
+    </ul>
+  </div>
+  <div class="col">
+    <div class="panel">
+      <span class="tag">آراء العملاء · أمثلة المعاينة</span>
+      @for (review of testimonials(); track review.id) {
+        <blockquote class="quote">
+          <p class="lh-7">«{{ review.text }}»</p>
+          <footer class="fs-14 fw-bold text-teal mt-1">{{ users.nameOf(review.from) }} · {{ review.stars | arNumber }} من ٥</footer>
+        </blockquote>
+      }
+    </div>
+  </div>
+</section>

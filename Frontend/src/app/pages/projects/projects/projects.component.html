@@ -1,0 +1,25 @@
+<section>
+  <app-page-title badge="سوق المشاريع" heading="فرص عمل تناسب خبرتك" intro="تصفّح المشاريع المفتوحة وقارن بين نطاق العمل والميزانية والمدة." />
+
+  <form class="panel row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mx-0 mb-3 filters" [formGroup]="filters" (submit)="$event.preventDefault()">
+    <div class="col"><label class="field-label">بحث<input class="form-control" formControlName="q" placeholder="عنوان أو كلمة من الوصف"></label></div>
+    <div class="col">
+      <label class="field-label">
+        القسم
+        <select class="form-select" formControlName="category">
+          <option value="">جميع الأقسام</option>
+          @for (category of catalog.categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="col"><label class="field-label">الحد الأدنى للميزانية (ر.س)<input class="form-control" type="number" min="0" formControlName="amount"></label></div>
+    <div class="col"><label class="field-label">المدة القصوى بالأيام<input class="form-control" type="number" min="1" formControlName="days"></label></div>
+    <div class="col"><label class="field-label">الموقع<input class="form-control" formControlName="location" placeholder="مدينة، دولة، أو عن بُعد"></label></div>
+    <div class="col align-self-end"><button type="button" class="btn btn-plain" (click)="clear()">مسح التصفية</button></div>
+  </form>
+
+  <p class="fs-14 text-secondary mb-3" role="status">{{ results().length | arNumber }} مشروع</p>
+  <app-project-list [projects]="results()" />
+</section>

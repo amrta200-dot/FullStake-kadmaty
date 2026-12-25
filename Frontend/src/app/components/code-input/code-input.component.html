@@ -1,0 +1,20 @@
+<fieldset class="min-w-0">
+  <legend class="fs-14 fw-bold mb-2">رمز التحقق</legend>
+  <div class="boxes" dir="ltr">
+    @for (digit of digits(); track $index) {
+      <input
+        #box
+        class="form-control"
+        inputmode="numeric"
+        placeholder="–"
+        [value]="digit"
+        [attr.autocomplete]="$index === 0 ? 'one-time-code' : 'off'"
+        [attr.aria-label]="'الخانة ' + ($index + 1) + ' من رمز التحقق'"
+        [attr.aria-invalid]="invalid()"
+        (focus)="box.select()"
+        (input)="write($index, box.value)"
+        (paste)="onPaste($index, $event)"
+        (keydown)="onKey($index, $event)">
+    }
+  </div>
+</fieldset>

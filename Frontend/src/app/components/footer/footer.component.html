@@ -1,0 +1,11 @@
+<footer class="bar">
+  <div class="inner">
+    <app-brand />
+    <nav aria-label="روابط التذييل">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="fs-14 lh-7 text-secondary">© {{ year }} {{ settings().name }}<br>معاينة ببيانات تجريبية</div>
+  </div>
+</footer>

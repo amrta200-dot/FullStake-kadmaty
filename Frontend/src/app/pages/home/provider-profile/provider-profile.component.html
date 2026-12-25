@@ -1,0 +1,74 @@
+@if (provider() && person()) {
+  @let profile = provider()!;
+  @let owner = person()!;
+  <section class="layout">
+    <div class="stack min-w-0">
+      <div class="cover">
+        <app-avatar [name]="owner.name" />
+        <h1 class="page-title mt-3" tabindex="-1">{{ owner.name }}</h1>
+        <p class="text-mint mt-2">{{ profile.title }} · {{ owner.city || 'عن بُعد' }}</p>
+      </div>
+      <div class="panel">
+        <h2 class="block-title">نبذة ومهارات</h2>
+        <p class="lh-7 mt-3">{{ owner.bio || 'لم تُضف نبذة بعد.' }}</p>
+        <p class="fs-14 lh-7 text-secondary mt-2">{{ profile.skills }} · {{ profile.experience | arNumber }} سنوات خبرة</p>
+      </div>
+      <div class="panel">
+        <h2 class="block-title">معرض الأعمال</h2>
+        @if (profile.works.length) {
+          <ul class="stack-sm mt-2">
+            @for (work of profile.works; track $index) {
+              <li class="work fs-14 break-anywhere">{{ work }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="fs-14 text-secondary mt-3">لا توجد أعمال منشورة بعد.</p>
+        }
+      </div>
+      <div class="panel">
+        <h2 class="block-title">التقييمات</h2>
+        @for (review of reviews(); track review.id) {
+          <p class="border-top pt-3 mt-3 fs-14 lh-7"><strong>{{ review.stars | arNumber }} من ٥</strong> · {{ review.text }}</p>
+        } @empty {
+          <p class="fs-14 text-secondary mt-3">لا توجد تقييمات حتى الآن.</p>
+        }
+      </div>
+    </div>
+
+    <aside class="panel stack-sm align-self-start">
+      <span class="tag align-self-start">ابدأ التواصل</span>
+      <p class="block-title fw-bold">
+        @if (profile.price) {
+          ابتداءً من {{ profile.price | arNumber }} ر.س
+        } @else {
+          السعر حسب تفاصيل الطلب
+        }
+      </p>
+      @if (!auth.user() || auth.user()?.role === 'customer') {
+        <div class="cluster">
+          <button type="button" class="btn btn-mint" (click)="openRequest()">اطلب خدمة</button>
+          <button type="button" class="btn btn-plain" (click)="message()">راسلني</button>
+          <button type="button" class="btn btn-plain" [attr.aria-pressed]="isFavorite()" (click)="toggleFavorite()">
+            <i [class]="isFavorite() ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" aria-hidden="true"></i> المفضلة
+          </button>
+        </div>
+      }
+      <a class="btn btn-plain" routerLink="/services">العودة للخدمات</a>
+    </aside>
+  </section>
+
+  <dialog #dialog aria-labelledby="request-title">
+    <h2 id="request-title" class="block-title mb-3">طلب خدمة من {{ owner.name }}</h2>
+    <form class="stack" appArabicValidation (submit)="$event.preventDefault(); sendRequest()">
+      <label class="field-label">ما الخدمة التي تحتاجها؟<textarea class="form-control" rows="4" [formControl]="requestText" required></textarea></label>
+      <div class="cluster">
+        <button type="submit" class="btn btn-mint">إرسال الطلب</button>
+        <button type="button" class="btn btn-plain" (click)="closeRequest()">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+} @else {
+  <app-empty-state message="هذا الملف غير متاح.">
+    <a class="btn btn-mint" routerLink="/services">تصفّح الخدمات</a>
+  </app-empty-state>
+}
